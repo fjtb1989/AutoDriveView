@@ -1,0 +1,9 @@
+*.dll
+*.asi
+*.lib
+*.pdb
+*.exe
+*.zip
+*.bak
+test-state/
+.zig-cache/
