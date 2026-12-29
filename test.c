@@ -212,7 +212,7 @@ static void test_features(void) {
     buttons['D']=0;tap(VK_END);assert(!follow.enabled);
     heading=0;fail_cam=1;steer=1;tap(VK_END);frames(15);
     assert(!follow.enabled);fail_cam=0;steer=0;
-    puts("PASS: immediate turn after straight, PgDn unused, controller steering, noisy reversal, manual look, focus, pause, on foot, third person, A/D, refused input.");
+    puts("PASS: immediate turn after straight, PgDn left to Tequila, controller steering, noisy reversal, manual look, focus, pause, on foot, third person, A/D, refused input.");
 }
 int main(void) {
     const vise_host_api_v1 h={.size=sizeof(h),.abi_major=VISE_ABI_MAJOR,.abi_minor=VISE_ABI_MINOR,.log=logger,.is_menu_open=mock_menu,.register_hud=reg_hud,.unregister_hud=unreg_hud,.register_tick=reg_cb,.unregister_tick=unreg_cb,.invoke_native=invoke};

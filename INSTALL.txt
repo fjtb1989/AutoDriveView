@@ -1,0 +1,32 @@
+AutoDriveView 1.3.0 | Windows x64
+Tequila 0.8.1 Native mode | VISE 1.1.0 | Game 1.0.2.1
+
+Close the game and extract this ZIP to a temporary folder first.
+
+1. Copy plugins/AutoDriveView.asi into Tequila/plugins/. Keep just one copy.
+   VISE loads the two camera controls.
+2. Find the active settings.ini in Tequila/data/7952987A/ or your custom
+   data directory. Tequila's built-in trainer reads trainer.ini beside it.
+   If trainer.ini is missing, copy the bundled data/7952987A/trainer.ini there.
+   If it exists, back it up. Keep your other settings and merge this entry
+   under [keys]. Add the section if missing. Replace an existing hide_hud
+   binding and resolve any other PageDown assignment first.
+
+[keys]
+hide_hud = PageDown
+
+3. Launch Tequila in Native mode. Leave the built-in trainer unlocked.
+   No F1 menu or extra HUD mod is needed. Keep F10 for settings.
+
+Page Up    Auto View (starts ON). Enter in first person, exit in third.
+End        Steer Look (starts OFF). Use the left stick or A/D in first person.
+Page Down  Hide or restore the game HUD (starts visible). Close overlays first.
+F7         Tequila's manual camera control.
+
+If the map or pause menu disappears, return to gameplay and press Page Down
+again. The HUD binding has been checked offline only. Third-party overlays
+can remain visible.
+
+To remove, close the game, remove AutoDriveView.asi and restore the original
+hide_hud binding or remove the added line. Keep any other trainer settings.
+https://github.com/fjtb1989/AutoDriveView/releases

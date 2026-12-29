@@ -1,5 +1,5 @@
-/* AutoDriveView 1.2.0 | Tequila Native + VISE 1.1
-   VISE handles all game queries. No memory patches, input hooks, or worker threads.
+/* AutoDriveView 1.3.0 | Tequila Native + VISE 1.1
+   Tequila handles Page Down via the bundled trainer.ini. VISE handles camera queries. No memory patches, input hooks, or worker threads.
    The native renderer saves its own F7 preference to [picture] first_person. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -339,7 +339,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1 *h,vise_plugin_info_v1 *info) {
     if(!vise_host_compatible(h)) return VISE_ERR_ABI_MISMATCH;
     if(!info || !h->register_tick || !h->unregister_tick || !h->invoke_native || !h->log) return VISE_ERR_INVALID_ARG;
     if(view.host) return VISE_ERR_ALREADY_REGISTERED;
-    *info=(vise_plugin_info_v1){sizeof(*info),VISE_ABI_MAJOR,VISE_ABI_MINOR,strv("AutoDriveView"),strv("1.2.0"),strv("Local")};
+    *info=(vise_plugin_info_v1){sizeof(*info),VISE_ABI_MAJOR,VISE_ABI_MINOR,strv("AutoDriveView"),strv("1.3.0"),strv("Local")};
     view=(View){.host=h,.settled=-1,.candidate=-1,.expected=-1};
     if(!native_path() || GetEnvironmentVariableW(L"LARP_FIRST_PERSON",NULL,0)) {
         note("AutoDriveView: idle (not Tequila Native, or camera forced by environment)");
@@ -352,7 +352,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1 *h,vise_plugin_info_v1 *info) {
         view.hud=(vise_handle_t){0};
         note("AutoDriveView: VISE HUD unavailable; status will be logged only");
     }
-    note("AutoDriveView: Tequila Native ready 1.2.0 (PgUp Auto View ON, End Steer Look OFF)");
+    note("AutoDriveView: Tequila Native ready 1.3.0 (PgUp Auto View ON, End Steer Look OFF)");
     return VISE_OK;
 }
 VISE_PLUGIN_SHUTDOWN(const vise_host_api_v1 *h) {
